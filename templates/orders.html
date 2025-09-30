@@ -1,0 +1,45 @@
+﻿{% extends "base.html" %}
+{% set title = "Orders | ShopEasy" %}
+{% block content %}
+<section class="space-y-10">
+  <header class="space-y-2">
+    <span class="text-xs uppercase tracking-[0.3em] text-brand">Riwayat</span>
+    <h1 class="text-3xl font-semibold text-slate-900 dark:text-white">Riwayat Pesanan</h1>
+    <p class="text-sm text-slate-500 dark:text-slate-400">Lihat status terkini dan detail pesanan kamu.</p>
+  </header>
+
+  <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col gap-3">
+    <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Cari order</h2>
+    <div class="flex flex-col gap-3 md:flex-row md:items-center">
+      <div class="flex flex-1 items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 shadow-sm focus-within:border-brand dark:border-slate-700 dark:bg-slate-900/70">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-slate-400">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input type="text" id="search-orders" placeholder="Cari order ID" class="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none dark:text-slate-200">
+      </div>
+      <div class="flex gap-2">
+        <button id="search-btn" class="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-blue-600">Cari</button>
+        <button id="clear-search" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:text-slate-200">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-panel rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm text-slate-700 dark:text-slate-200">
+        <thead class="bg-slate-50/80 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-900/60 dark:text-slate-400">
+          <tr>
+            <th class="px-4 py-4 text-left">Order ID</th>
+            <th class="px-4 py-4 text-left">Tanggal</th>
+            <th class="px-4 py-4 text-left">Total</th>
+            <th class="px-4 py-4 text-left">Status</th>
+            <th class="px-4 py-4 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body" class="divide-y divide-slate-200/60 dark:divide-slate-800"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

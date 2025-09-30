@@ -1,0 +1,38 @@
+﻿{% extends "base.html" %}
+{% set title = "Produk | ShopEasy" %}
+{% block content %}
+<section class="space-y-10">
+  <header class="space-y-2">
+    <span class="text-xs uppercase tracking-[0.3em] text-brand">Catalog</span>
+    <h1 class="text-3xl font-semibold text-slate-900 dark:text-white">Semua Produk</h1>
+    <p class="text-sm text-slate-500 dark:text-slate-400">Telusuri ribuan item fashion. Gunakan pencarian untuk mempercepat.</p>
+  </header>
+
+  <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col gap-3">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Cari produk</h2>
+    </div>
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+      <div class="flex flex-1 items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 shadow-sm focus-within:border-brand dark:border-slate-700 dark:bg-slate-900/70">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-slate-400">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input type="text" id="search-products" placeholder="Cari nama produk atau brand" class="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none dark:text-slate-200">
+      </div>
+      <div class="flex gap-2">
+        <button id="search-btn" class="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-blue-600">Cari</button>
+        <button id="clear-search" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:text-slate-200">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="product-grid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:gap-6"></section>
+
+  <div id="pagination" class="flex flex-wrap items-center justify-center gap-3">
+    <button id="prev-page" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-brand/40 hover:text-brand disabled:opacity-40 dark:border-slate-700 dark:text-slate-200">Prev</button>
+    <span id="page-indicator" class="text-xs font-semibold tracking-[0.4em] text-slate-400 uppercase"></span>
+    <button id="next-page" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-brand/40 hover:text-brand disabled:opacity-40 dark:border-slate-700 dark:text-slate-200">Next</button>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+﻿{% set title = title or "E-Commerce | ShopEasy" %}
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f172a">
+  <title>{{ title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+  (function() {
+    try {
+      const root = document.documentElement;
+      const theme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (theme === 'dark' || (!theme && prefersDark)) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    } catch (e) {}
+  })();
+  window.__userSession = null;
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            brand: '#2563EB'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body x-data="{ mobileNav: false }"
+      x-init="$nextTick(() => { window.__initCartBadge && window.__initCartBadge(); })"
+      @resize.window="if (window.innerWidth >= 768) mobileNav = false"
+      class="relative min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+  <div aria-hidden="true" class="page-backdrop pointer-events-none absolute inset-0 -z-10"></div>
+
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 dark:border-slate-800/60 bg-white/80 dark:bg-slate-950/70 backdrop-blur supports-[backdrop-filter]:bg-white/60 supports-[backdrop-filter]:dark:bg-slate-950/40">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative py-3" @click.outside="mobileNav = false">
+      <div class="flex items-center justify-between gap-3">
+        <a href="{{ url_for('main.home') }}" class="flex items-center gap-3 font-semibold tracking-tight">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-brand/90 to-blue-600 text-white shadow-lg shadow-blue-500/30">SE</span>
+          <span class="text-lg">ShopEasy</span>
+        </a>
+        <button type="button"
+                class="nav-toggle inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 md:hidden"
+                @click="mobileNav = !mobileNav"
+                :aria-expanded="mobileNav"
+                aria-controls="nav-links"
+                aria-label="Toggle navigation">
+          <svg x-show="!mobileNav" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg x-show="mobileNav" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="nav-links"
+             class="items-center text-sm font-medium md:flex md:flex-row md:gap-6"
+             :class="mobileNav ? 'flex flex-col gap-3 absolute left-4 right-4 top-full mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 shadow-xl p-4 md:static md:flex-row md:gap-6 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none' : 'hidden md:flex md:flex-row md:gap-6'">
+          <a href="{{ url_for('main.home') }}" class="nav-link" @click="mobileNav = false">Home</a>
+          <a href="{{ url_for('main.products') }}" class="nav-link" @click="mobileNav = false">Produk</a>
+          <a href="{{ url_for('main.cart') }}" class="nav-link flex items-center gap-2" @click="mobileNav = false">
+            Cart
+            <span id="cart-badge" class="inline-flex min-w-[1.5rem] items-center justify-center rounded-full bg-brand px-2 text-xs font-semibold text-white">0</span>
+          </a>
+          <a href="{{ url_for('main.orders') }}" class="nav-link" @click="mobileNav = false">Orders</a>
+          <a id="logout-link"
+             href="#"
+             class="nav-link"
+             style="display:none"
+             onclick="event.preventDefault(); window.__logout && window.__logout();">
+            Logout
+          </a>
+          <a id="login-link"
+             href="{{ url_for('main.login') }}"
+             class="nav-link"
+             style="display:none"
+             @click="mobileNav = false">
+            Login/Register
+          </a>
+          <button id="theme-toggle"
+                  type="button"
+                  class="nav-link inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 px-3 hover:border-brand/60 hover:text-brand"
+                  @click="mobileNav = false">
+            <span id="theme-icon" class="text-base">&#9728;</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="flex min-h-[calc(100vh-4rem)] flex-col">
+    <main class="flex-1 w-full py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/70 bg-white/70 dark:bg-slate-950/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between text-sm text-slate-500 dark:text-slate-400">
+          <div>
+            <p class="font-semibold text-slate-700 dark:text-slate-200">ShopEasy</p>
+            <p>Koleksi fashion pilihan dengan pengalaman belanja yang nyaman.</p>
+          </div>
+          <div class="flex flex-col gap-2 md:items-end">
+            <p>&copy; {{ 2025 }} ShopEasy. All rights reserved.</p>
+            <p>Built with Flask + Tailwind + Alpine</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

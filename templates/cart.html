@@ -1,0 +1,45 @@
+﻿{% extends "base.html" %}
+{% set title = "Keranjang | ShopEasy" %}
+{% block content %}
+<section class="space-y-10">
+  <header class="space-y-2">
+    <span class="text-xs uppercase tracking-[0.3em] text-brand">Keranjang</span>
+    <h1 class="text-3xl font-semibold text-slate-900 dark:text-white">Barang yang siap checkout</h1>
+    <p class="text-sm text-slate-500 dark:text-slate-400">Kelola pilihanmu sebelum menuju pembayaran.</p>
+  </header>
+
+  <div class="glass-panel rounded-3xl border border-slate-200/60 dark:border-slate-800/60 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm text-slate-700 dark:text-slate-200">
+        <thead class="bg-slate-50/80 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-900/60 dark:text-slate-400">
+          <tr>
+            <th class="px-4 py-4 text-left">
+              <label class="flex items-center gap-2">
+                <input type="checkbox" id="select-all" class="h-4 w-4 rounded border-slate-300 dark:border-slate-700">
+                <span>Pilih semua</span>
+              </label>
+            </th>
+            <th class="px-4 py-4 text-left">Produk</th>
+            <th class="px-4 py-4 text-left">Harga</th>
+            <th class="px-4 py-4 text-left">Jumlah</th>
+            <th class="px-4 py-4 text-left">Subtotal</th>
+            <th class="px-4 py-4 text-left">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="cart-body" class="divide-y divide-slate-200/60 dark:divide-slate-800"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+    <button id="delete-selected" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-red-400 hover:text-red-500 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200" disabled>Hapus Terpilih</button>
+    <div class="rounded-3xl border border-slate-200/60 bg-white/80 p-6 text-sm text-slate-500 dark:border-slate-800/60 dark:bg-slate-900/70 dark:text-slate-300">
+      <div class="flex flex-col gap-2 text-right">
+        <span>Total <span id="selected-item-count" class="font-semibold text-slate-700 dark:text-slate-100">(0 barang dipilih)</span></span>
+        <div id="cart-total" class="text-3xl font-bold text-brand">Rp0</div>
+        <button id="checkout-selected" class="mt-3 inline-flex items-center justify-center gap-2 rounded-2xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:-translate-y-0.5 hover:bg-blue-600 disabled:opacity-40" disabled>Checkout Terpilih</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,160 @@
+﻿{% extends "base.html" %}
+{% set title = "Home | ShopEasy" %}
+{% block content %}
+<section class="space-y-12">
+  <!-- Hero -->
+  <div class="grid gap-6 lg:grid-cols-[1.4fr,1fr] items-stretch">
+    <div class="glass-panel rounded-3xl p-8 md:p-10 shadow-lg">
+      <span class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-4 py-1 text-xs font-semibold text-brand">Fashion Highlight</span>
+      <h1 class="mt-5 text-3xl sm:text-4xl font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-50">
+        Temukan gaya favoritmu dengan koleksi terbaru ShopEasy.
+      </h1>
+      <p class="mt-4 text-slate-600 dark:text-slate-300 text-base">
+        Kurasi pakaian dan aksesoris dari brand internasional hingga lokal, lengkap dengan promo dan rekomendasi untuk kamu.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="{{ url_for('main.products') }}" class="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:-translate-y-0.5 hover:bg-blue-600">
+          Belanja sekarang
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+        <a href="{{ url_for('main.orders') }}" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300/60 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:text-slate-200">Lihat pesanan</a>
+      </div>
+      <dl class="mt-8 grid gap-6 sm:grid-cols-3 text-sm text-slate-600 dark:text-slate-300">
+        <div>
+          <dt class="font-semibold text-slate-800 dark:text-white">20K+</dt>
+          <dd>Pelanggan happy setiap bulannya</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-slate-800 dark:text-white">500+</dt>
+          <dd>Produk fashion siap kirim</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-slate-800 dark:text-white">24/7</dt>
+          <dd>Dukungan customer service</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand/15 via-white to-blue-100 dark:from-brand/20 dark:via-slate-900 dark:to-slate-900 p-8 md:p-10 shadow-lg">
+      <div class="absolute -top-24 right-0 h-48 w-48 rounded-full bg-brand/20 blur-3xl"></div>
+      <div class="absolute bottom-8 right-6 h-16 w-16 rounded-full bg-blue-300/40 blur-2xl"></div>
+      <div class="relative flex flex-col gap-5 text-sm text-slate-700 dark:text-slate-200">
+        <div class="floaty rounded-2xl border border-dashed border-brand/30 p-5 text-slate-600 dark:text-slate-300">
+          <p class="text-sm font-semibold text-slate-800 dark:text-white">Promo Akhir Pekan</p>
+          <p class="mt-1 text-xs uppercase tracking-wide text-brand">Diskon hingga 40% untuk sneaker pilihan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col gap-5">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Cari produk</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Gunakan kata kunci untuk menemukan item favoritmu.</p>
+      </div>
+    </div>
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+      <div class="flex flex-1 items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 shadow-sm focus-within:border-brand dark:border-slate-700 dark:bg-slate-900/70">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-slate-400">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input type="text" id="search-products" placeholder="Cari produk, brand, atau kategori" class="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none dark:text-slate-200">
+      </div>
+      <div class="flex gap-2">
+        <button id="search-btn" class="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-blue-600">Cari</button>
+        <button id="clear-search" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:text-slate-200">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brands -->
+  <section class="space-y-5">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-semibold text-slate-900 dark:text-white">Brand Pilihan</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Pilih brand favoritmu untuk menyesuaikan catalog.</p>
+      </div>
+      <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Tap untuk filter</p>
+    </div>
+    <div class="overflow-x-auto pb-2">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 min-w-[280px]">
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="NIKE">
+          <img src="{{ url_for('static', filename='images/brands/nike.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="Nike" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">Nike</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="adidas">
+          <img src="{{ url_for('static', filename='images/brands/adidas.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="Adidas" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">Adidas</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="PUMA">
+          <img src="{{ url_for('static', filename='images/brands/puma.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="Puma" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">Puma</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="UNIQLO">
+          <img src="{{ url_for('static', filename='images/brands/uniqlo.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="Uniqlo" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">Uniqlo</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="H&M">
+          <img src="{{ url_for('static', filename='images/brands/hm.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="H&M" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">H&M</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="Levi's">
+          <img src="{{ url_for('static', filename='images/brands/levis.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="Levi's" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">Levi's</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="Erigo">
+          <img src="{{ url_for('static', filename='images/brands/erigo.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="Erigo" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">Erigo</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="3SECOND">
+          <img src="{{ url_for('static', filename='images/brands/3second.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="3Second" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">3Second</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="Brodo">
+          <img src="{{ url_for('static', filename='images/brands/brodo.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="Brodo" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">Brodo</span>
+        </div>
+        <div class="brand-card flex flex-col items-center rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/60 cursor-pointer" data-brand="Eiger">
+          <img src="{{ url_for('static', filename='images/brands/eiger.svg') }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/brands/placeholder.svg') }}';" alt="Eiger" class="h-16 w-16 object-contain">
+          <span class="mt-3 text-sm font-medium">Eiger</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="space-y-5">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="text-2xl font-semibold text-slate-900 dark:text-white">Produk Pilihan</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Kurasi terbaik kami, diupdate setiap hari.</p>
+      </div>
+      <div class="flex items-center gap-3 text-sm">
+        <label for="sort-select" class="text-slate-500 dark:text-slate-300">Urutkan</label>
+        <div class="relative">
+          <select id="sort-select" class="appearance-none rounded-2xl border border-slate-300/70 bg-white/80 px-4 py-2 pr-10 text-sm font-medium dark:border-slate-700 dark:bg-slate-900/70">
+            <option value="bestseller">Terlaris</option>
+            <option value="rating_desc">Rating Tertinggi</option>
+            <option value="price_asc">Harga Termurah</option>
+            <option value="price_desc">Harga Tertinggi</option>
+          </select>
+          <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+    <section id="product-grid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:gap-6"></section>
+    <div class="flex justify-center">
+      <button id="load-more" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:text-slate-200">Muat Lebih Banyak</button>
+    </div>
+  </section>
+</section>
+{% endblock %}
